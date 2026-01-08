@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestra Boda</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+body {
+  font-family: 'Playfair Display', serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #f8ede3, #fdf6f0);
+}
+
+
+.contenedor {
+  max-width: 420px;
+  margin: auto;
+  background: white;
+  padding: 35px 25px;
+  border-radius: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 46px;
+  color: #b68c5a;
+}
+
+h2 {
+  font-size: 20px;
+  margin: 10px 0;
+}
+
+.detalle {
+  font-size: 17px;
+  margin: 8px 0;
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 28px;
+  border-radius: 30px;
+  background: #b68c5a;
+  color: white;
+  text-decoration: none;
+  font-size: 17px;
+}
+
+.opciones {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 25px;
+}
+
+.opciones button {
+  border: none;
+  padding: 12px 18px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #f7b2d9, #cdb4db);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+form {
+  display: none;
+  margin-top: 25px;
+  text-align: left;
+}
+
+label {
+  font-size: 14px;
+  color: #888;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin: 5px 0 15px;
+  border-radius: 12px;
+  border: 1px solid #f1c6d8;
+}
+
+.enviar {
+  width: 100%;
+  padding: 12px;
+  background: #b68c5a;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  font-size: 17px;
+}
+
+
+.musica {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 999;
+}
+
+.musica button {
+    background: #b68c5a;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 50px;
+    font-size: 14px;
+    cursor: pointer;
+}
+.portada {
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.portada img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    border-radius: 18px;
+    background: #f5f5f5;
+}
+
+.portada img {
+    filter: brightness(0.95);
+}
+
+.sobre {
+  width: 100%;
+  max-width: 420px;
+  height: 90vh;
+  max-height: 720px;
+  margin: auto;
+  position: relative;
+  background: #f2f2f2;
+  box-shadow: 0 25px 60px rgba(0,0,0,.25);
+  overflow: hidden;
+  cursor: pointer;
+  border-radius: 12px;
+}
+
+
+/* solapas */
+.solapa {
+  position: absolute;
+  inset: 0;
+  background: #e8e8e8;
+  transition: transform 1.3s ease;
+  z-index: 3;
+}
+
+
+.solapa-izq {
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
+.solapa-der {
+  clip-path: polygon(100% 0, 100% 100%, 0 50%);
+}
+
+/* sello */
+.sello {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, #d4af37, #b8902e);
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  color: #4b3a14;
+  font-family: 'Great Vibes', cursive;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  box-shadow: inset 0 0 8px rgba(0,0,0,.4);
+}
+
+/* carta */
+.carta {
+  position: absolute;
+  inset: 0;
+  background: white;
+  transform: translateY(100%);
+  transition: transform 1.3s ease;
+  z-index: 1;
+  overflow-y: auto;
+}
+
+
+/* abierto */
+.sobre.abierto .solapa-izq {
+  transform: translateX(-120%);
+}
+
+.sobre.abierto .solapa-der {
+  transform: translateX(120%);
+}
+
+.sobre.abierto .sello {
+  opacity: 0;
+}
+
+.sobre.abierto .carta {
+  transform: translateY(0);
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="sobre" onclick="abrirSobre()">
+
+  <!-- solapas -->
+  <div class="solapa solapa-izq"></div>
+  <div class="solapa solapa-der"></div>
+
+  <!-- sello -->
+  <div class="sello">Abrir</div>
+
+  <!-- carta -->
+  <div class="carta">
+    <div class="contenedor">
+
+      <div class="portada">
+        <img src="portada.jpeg">
+      </div>
+
+      <h2>Con la bendición de Dios</h2>
+      <h1>Jakson <span style="color:#d4a373;">&</span> Yeni</h1>
+
+      <p class="detalle">Te invitamos a celebrar nuestro matrimonio</p>
+
+      <p class="detalle">14 de Febrero de 2026</p>
+      <p class="detalle">5:00 PM</p>
+
+      <p class="detalle">
+        ⛪ Finca Villa Mary<br>
+        Km 1.7 Vía La Cascada, Vereda CAI<br>
+        Ibagué – Tolima, Colombia
+      </p>
+
+      <!-- BOTÓN MAPA -->
+      <a class="boton" href="TU_LINK_MAPA" target="_blank">
+        📍 Cómo llegar
+      </a>
+
+      <!-- CONFIRMACIÓN -->
+      <h2>Confirma tu Asistencia</h2>
+
+      <div class="opciones">
+        <button onclick="mostrarFormulario()">Formulario</button>
+        <button onclick="confirmarWhats()">WhatsApp</button>
+      </div>
+
+      <!-- FORMULARIO -->
+      <form id="formulario">
+        <label>Nombre Completo</label>
+        <input id="nombre" required>
+
+        <label>Correo Electrónico</label>
+        <input id="correo" type="email">
+
+        <label>Acompañantes</label>
+        <select id="acompanantes">
+          <option>0</option>
+          <option>1</option>
+          <option>2</option>
+          <option>3</option>
+          <option>4</option>
+          <option>5</option>
+          <option>6+</option>
+        </select>
+
+        <label>¿Asistirás?</label>
+        <select id="asiste">
+          <option>Sí, allá estaré</option>
+          <option>No, no puedo</option>
+        </select>
+
+        <button class="enviar" type="button" onclick="enviarFormulario()">
+          Enviar Confirmación
+        </button>
+      </form>
+
+    </div> <!-- contenedor -->
+  </div> <!-- carta -->
+</div> <!-- envelope -->
+
+
+<script>
+const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbzjCstQqFCW9_Bxj2czcbYmkxcnKYx0CsD8k_eil4k6eGQTj7sauNProndqMKH066KCxg/exec";
+
+function mostrarFormulario() {
+  document.getElementById("formulario").style.display = "block";
+}
+
+function confirmarWhats() {
+  const msg = encodeURIComponent("Hola, confirmo mi asistencia a tu boda 💍. Nombre:      La cantidad de personas que asistiremos son:   ");
+  window.open("https://wa.me/573176074331?text=" + msg);
+}
+</script>
+
+<script>
+function enviarFormulario() {
+  const nombre = document.getElementById("nombre").value;
+  const correo = document.getElementById("correo").value;
+  const acompanantes = document.getElementById("acompanantes").value;
+  const asiste = document.getElementById("asiste").value;
+
+  const datos = {
+    nombre,
+    correo,
+    acompanantes,
+    asiste
+  };
+
+  fetch(URL_SCRIPT, {
+    method: "POST",
+    body: JSON.stringify(datos)
+  })
+  .then(() => {
+    alert("¡Confirmación enviada! 💖 Dios te bendiga");
+    document.getElementById("formulario").reset();
+  });
+}
+</script>
+
+
+
+<!-- 🎵 Música -->
+<div class="musica">
+  <button onclick="toggleMusic()">🎵</button>
+  <audio id="audio" loop>
+    <source src="musica-boda.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+const audio = document.getElementById("audio");
+let reproduciendo = false;
+
+function toggleMusic() {
+  reproduciendo ? audio.pause() : audio.play();
+  reproduciendo = !reproduciendo;
+}
+
+function abrirSobre() {
+  document.querySelector(".sobre").classList.add("abierto");
+}
+
+</script>
+
+</body>
+
+
+</html>
